@@ -17,7 +17,7 @@ export default function Auth() {
   }
   return (
     <div className="grid min-h-screen lg:grid-cols-2">
-    <aside className="side !static !h-auto p-8 text-white lg:flex lg:flex-col lg:justify-center lg:p-16">
+    <aside className="side !static !h-auto !flex-none p-8 max-lg:!hidden text-white lg:flex lg:flex-col lg:justify-center lg:p-16">
       <h2 className="text-3xl font-bold lg:text-5xl">Track Smart. Spend Wise. Save Better.</h2>
       <p className="mt-4 text-emerald-100">Record income and expenses, set budgets and reach your savings goals in rupees.</p>
     </aside>

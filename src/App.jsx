@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Routes, Route, NavLink, Navigate } from 'react-router-dom'
-import { LayoutDashboard, List, LogOut, Wallet, Target, ChartColumn, Repeat, CalendarDays, FileText, Bell, Settings as Cog } from 'lucide-react'
+import { LayoutDashboard, List, LogOut, Wallet, Target, ChartColumn, Repeat, CalendarDays, FileText, Bell, Settings as Cog, Menu } from 'lucide-react'
 import { supabase } from './lib/supabase'
 import Auth from './pages/Auth'
 import Footer from './components/Footer'
@@ -20,6 +20,7 @@ import { setCurrency } from './lib/supabase'
 
 export default function App() {
   const [session, setSession] = useState()
+  const [open, setOpen] = useState(false)
   const [synced, setSynced] = useState()
   const userId = session?.user.id
   const [settings, setSettings] = useState()
@@ -42,8 +43,9 @@ export default function App() {
   const link = ({ isActive }) => `flex items-center gap-2 rounded-lg px-3 py-2 ${isActive ? 'bg-emerald-700' : ''}`
   return (
     <div className="min-h-screen md:flex">
-      <nav className="side flex flex-wrap gap-1 p-4 text-white md:w-60 md:flex-col">
-        <b className="mb-3 w-full text-2xl">SpendWise<small className="block text-xs font-normal text-emerald-200">Track Smart. Spend Wise.</small></b>
+      <nav onClick={e => e.target.closest('a') && setOpen(false)} className={`${open ? 'open ' : ''}side flex flex-wrap gap-1 p-4 text-white md:w-60 md:flex-col`}>
+        <b className="brand flex-1 text-2xl md:mb-3 md:w-full md:flex-none">SpendWise<small className="block text-xs font-normal text-emerald-200">Track Smart. Spend Wise.</small></b>
+        <button className="menu self-center rounded-lg border border-white/30 p-2 md:hidden" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}><Menu size={22} /></button>
         <NavLink to="/" end className={link}><LayoutDashboard size={18} />Dashboard</NavLink>
         <NavLink to="/transactions" className={link}><List size={18} />Transactions</NavLink>
         <NavLink to="/budgets" className={link}><Wallet size={18} />Budgets</NavLink>

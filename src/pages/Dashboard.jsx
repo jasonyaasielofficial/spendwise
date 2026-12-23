@@ -15,7 +15,7 @@ export default function Dashboard() {
   return (
     <div className="grid gap-4">
       <header className="flex flex-wrap justify-between gap-2"><h1 className="text-2xl font-bold">Dashboard</h1><input type="month" className="field !w-auto" value={month} onChange={e => setMonth(e.target.value)} /></header>
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">{stats.map(([k, v], i) => { const Icon = [Wallet, TrendingUp, TrendingDown, PiggyBank][i]; return <div className="card" key={k}><Icon className={`mb-3 ${i === 2 ? 'text-red-500' : 'text-emerald-600'}`} /><p className="text-slate-500">{k}</p><p className="text-2xl font-bold">{v}</p></div> })}</div>
+      <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">{stats.map(([k, v], i) => { const Icon = [Wallet, TrendingUp, TrendingDown, PiggyBank][i]; return <div className="card" key={k}><Icon className={`mb-3 ${i === 2 ? 'text-red-500' : 'text-emerald-600'}`} /><p className="text-slate-500">{k}</p><p className="break-words text-lg font-bold md:text-2xl">{v}</p></div> })}</div>
       <section className="card"><h2 className="font-bold">Spending by category</h2>
         {loading ? <p>Loading…</p> : !byCat.length ? <p>No expenses this month. Add one under Transactions.</p> :
           <ResponsiveContainer width="100%" height={320}><PieChart><Pie data={byCat} dataKey="value" innerRadius={60} outerRadius={100}>{byCat.map((c, i) => <Cell key={c.name} fill={colors[i % colors.length]} />)}</Pie><Tooltip formatter={money} /><Legend /></PieChart></ResponsiveContainer>}

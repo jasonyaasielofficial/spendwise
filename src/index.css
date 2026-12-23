@@ -24,3 +24,12 @@ progress::-moz-progress-bar{background:#059669}
 .side a:hover{background:#ffffff1a}
 @media(min-width:768px){.side{position:sticky;top:0;height:100vh;overflow-y:auto;flex-wrap:nowrap}.side>*{flex-shrink:0}}
 .dark body{background-image:radial-gradient(60rem 30rem at 100% 0,#064e3b55,transparent)}
+@media(max-width:767px){
+ .side{position:sticky;top:0;z-index:20;max-height:100dvh;overflow-y:auto;align-content:flex-start}
+ .side:not(.open)>:not(.brand):not(.menu){display:none}
+ .side>a,.side>button:not(.menu){width:100%;padding-block:.7rem}
+ .card{padding:1rem}
+ .field{min-height:2.75rem;font-size:16px;width:100%!important}
+ .btn{min-height:2.75rem}
+ .card li button,.card>div>button{padding:.4rem .5rem}
+}
