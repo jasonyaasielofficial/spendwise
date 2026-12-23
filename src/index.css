@@ -27,7 +27,7 @@ progress::-moz-progress-bar{background:#059669}
 @media(max-width:767px){
  .side{position:sticky;top:0;z-index:20;max-height:100dvh;overflow-y:auto;align-content:flex-start}
  .side:not(.open)>:not(.brand):not(.menu){display:none}
- .side>a,.side>button:not(.menu){width:100%;padding-block:.7rem}
+ .side>a:not(.brand),.side>button:not(.menu){width:100%;padding-block:.7rem}
  .card{padding:1rem}
  .field{min-height:2.75rem;font-size:16px;width:100%!important}
  .btn{min-height:2.75rem}

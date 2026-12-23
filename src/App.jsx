@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Routes, Route, NavLink, Navigate } from 'react-router-dom'
+import { Routes, Route, NavLink, Navigate, Link } from 'react-router-dom'
 import { LayoutDashboard, List, LogOut, Wallet, Target, ChartColumn, Repeat, CalendarDays, FileText, Bell, Settings as Cog, Menu } from 'lucide-react'
 import { supabase } from './lib/supabase'
 import Auth from './pages/Auth'
@@ -44,7 +44,7 @@ export default function App() {
   return (
     <div className="min-h-screen md:flex">
       <nav onClick={e => e.target.closest('a') && setOpen(false)} className={`${open ? 'open ' : ''}side flex flex-wrap gap-1 p-4 text-white md:w-60 md:flex-col`}>
-        <b className="brand flex-1 text-2xl md:mb-3 md:w-full md:flex-none">SpendWise<small className="block text-xs font-normal text-emerald-200">Track Smart. Spend Wise.</small></b>
+        <Link to="/" className="brand font-bold flex-1 text-2xl md:mb-3 md:w-full md:flex-none">SpendWise<small className="block text-xs font-normal text-emerald-200">Track Smart. Spend Wise.</small></Link>
         <button className="menu self-center rounded-lg border border-white/30 p-2 md:hidden" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}><Menu size={22} /></button>
         <NavLink to="/" end className={link}><LayoutDashboard size={18} />Dashboard</NavLink>
         <NavLink to="/transactions" className={link}><List size={18} />Transactions</NavLink>
