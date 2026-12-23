@@ -1,0 +1,26 @@
+@import "tailwindcss";
+body{@apply bg-slate-100 text-slate-900}
+.card{@apply rounded-2xl bg-white p-5 shadow-sm}
+.field{@apply w-full min-w-0 rounded-lg border border-slate-300 bg-white p-2}
+.btn{@apply rounded-lg bg-emerald-700 px-4 py-2 font-semibold text-white disabled:opacity-50}
+.dark{color-scheme:dark}
+.dark body{background:#020617;color:#e2e8f0}
+.dark .card,.dark .field{background:#0f172a;border-color:#334155}
+.dark .bg-emerald-50{background:#064e3b}
+@media print{nav,.no-print{display:none!important}body,.dark body{background:#fff;color:#000}.dark .card{background:#fff}}
+body{-webkit-font-smoothing:antialiased;background-image:radial-gradient(60rem 30rem at 100% 0,#d1fae566,transparent);background-attachment:fixed}
+h1{letter-spacing:-.02em}
+.card{border:1px solid #e2e8f0;box-shadow:0 8px 24px -16px #0f172a40}
+.field{transition:border-color .2s,box-shadow .2s}
+.field:focus{outline:none;border-color:#059669;box-shadow:0 0 0 3px #05966933}
+button{cursor:pointer;transition:filter .2s,background-color .2s}
+button:hover:not(:disabled){filter:brightness(1.12)}
+.btn{border-radius:.75rem}
+progress{appearance:none;height:.6rem;border-radius:9px;overflow:hidden;background:#e2e8f0}
+progress::-webkit-progress-bar{background:#e2e8f0}
+progress::-webkit-progress-value{background:#059669}
+progress::-moz-progress-bar{background:#059669}
+.side{background:linear-gradient(170deg,#0f172a,#064e3b)}
+.side a:hover{background:#ffffff1a}
+@media(min-width:768px){.side{position:sticky;top:0;height:100vh;overflow-y:auto;flex-wrap:nowrap}.side>*{flex-shrink:0}}
+.dark body{background-image:radial-gradient(60rem 30rem at 100% 0,#064e3b55,transparent)}
